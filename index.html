@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Для Алии ✨</title>
+  <title>Для Дарьки ✨</title>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marmelad&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
   <style>
@@ -37,7 +37,6 @@
       position: relative;
     }
 
-    /* Звездный шлейф */
     .star-sparkle {
       position: fixed;
       pointer-events: none;
@@ -51,7 +50,6 @@
       100% { opacity: 0; transform: scale(0.3) translateY(20px); }
     }
 
-    /* Шапка сайта */
     header {
       text-align: center;
       margin: 40px 0 25px;
@@ -69,7 +67,6 @@
       font-size: 0.95rem;
     }
 
-    /* Меню режимов */
     .nav-menu {
       display: flex;
       gap: 12px;
@@ -103,7 +100,6 @@
       color: #d81b60;
     }
 
-    /* Секции контента */
     .content-card {
       background: var(--card-bg);
       backdrop-filter: blur(10px);
@@ -127,7 +123,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Кнопки действия */
     .action-btn {
       background: linear-gradient(135deg, #ffb7c5, #ffdac1);
       border: none;
@@ -152,7 +147,6 @@
       transform: scale(0.98);
     }
 
-    /* Оформление Идеи 1 */
     .phrase-box {
       min-height: 110px;
       display: flex;
@@ -173,7 +167,6 @@
       color: var(--text-muted);
     }
 
-    /* Оформление Идеи 2 */
     .mood-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -208,7 +201,6 @@
       display: none;
     }
 
-    /* Оформление Идеи 3 */
     .jar-container {
       margin: 20px 0;
       cursor: pointer;
@@ -248,7 +240,6 @@
       font-weight: 600;
     }
 
-    /* Пасхалка */
     .easter-egg {
       position: fixed;
       bottom: 15px;
@@ -267,18 +258,16 @@
 <body>
 
   <header>
-    <h1>Для Алии ✨</h1>
+    <h1>Для Дарьки ✨</h1>
     <p class="subtitle">Уютное местечко, созданное специально для тебя</p>
   </header>
 
-  <!-- Переключатель между идеями -->
   <div class="nav-menu">
     <button type="button" class="nav-btn active" onclick="switchTab('tab1', this)">💖 Генератор улыбок</button>
     <button type="button" class="nav-btn" onclick="switchTab('tab2', this)">🌸 Навигатор настроения</button>
     <button type="button" class="nav-btn" onclick="switchTab('tab3', this)">🎟️ Баночка купонов</button>
   </div>
 
-  <!-- ИДЕЯ 1: Генератор теплых слов -->
   <div id="tab1" class="content-card active">
     <h3>Нажми, чтобы улыбнуться 💖</h3>
     <div class="phrase-box" id="phrase-display">
@@ -290,9 +279,8 @@
     </div>
   </div>
 
-  <!-- ИДЕЯ 2: Навигатор настроения -->
   <div id="tab2" class="content-card">
-    <h3>Как ты себя сейчас чувствуешь, Алия? 💭</h3>
+    <h3>Как ты себя сейчас чувствуешь, Дарька? 💭</h3>
     <div class="mood-grid">
       <button type="button" class="mood-btn" onclick="showMood('bad')">🌧️ Мне плохо</button>
       <button type="button" class="mood-btn" onclick="showMood('bored')">🥱 Мне скучно</button>
@@ -302,11 +290,10 @@
     <div class="mood-result" id="mood-result-box"></div>
   </div>
 
-  <!-- ИДЕЯ 3: Баночка с купонами -->
   <div id="tab3" class="content-card">
     <h3>Волшебная баночка купонов 🫙</h3>
     <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Нажми на баночку, чтобы вытащить случайный купон!</p>
-    
+
     <div class="jar-container" onclick="getCoupon()" role="button" tabindex="0" aria-label="Вытащить купон">
       <div class="jar-icon">🫙✨</div>
     </div>
@@ -318,7 +305,6 @@
     </div>
   </div>
 
-  <!-- Пасхалка в углу -->
   <div class="easter-egg" onclick="triggerEasterEgg()" title="Секретка!">🐱</div>
 
   <script>
@@ -328,7 +314,6 @@
       }
     }
 
-    /* --- 1. Шлейф из звездочек --- */
     document.addEventListener('mousemove', function(e) {
       if (Math.random() < 0.15) {
         const star = document.createElement('div');
@@ -341,19 +326,17 @@
       }
     });
 
-    /* --- 2. Переключение вкладок --- */
     function switchTab(tabId, btn) {
       document.querySelectorAll('.content-card').forEach(card => card.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      
+
       const target = document.getElementById(tabId);
       if (target) target.classList.add('active');
       if (btn) btn.classList.add('active');
     }
 
-    /* --- 3. Идея 1: Генератор фраз --- */
     const phrases = [
-      "Алия, ты удивительный и очень светлый человек! ✨",
+      "Дарька, ты удивительный и очень светлый человек! ✨",
       "Знаешь, мне с тобой невероятно комфортно и легко 🌸",
       "Твоя улыбка делает любой день теплее!",
       "Спасибо тебе за то, какая ты есть 💖",
@@ -377,7 +360,6 @@
       });
     }
 
-    /* --- 4. Идея 2: Навигатор настроения --- */
     function showMood(type) {
       const box = document.getElementById('mood-result-box');
       box.style.display = 'block';
@@ -395,7 +377,6 @@
       fireConfetti({ particleCount: 15, spread: 40, origin: { y: 0.8 } });
     }
 
-    /* --- 5. Идея 3: Купоны --- */
     const coupons = [
       { title: "🍦 Купон на мороженое", desc: "Действителен в реальной жизни! Выберем твоё самое любимое." },
       { title: "🫂 Купон на обнимашки", desc: "Бесконечные и самые теплые обнимашки в любой момент." },
@@ -406,7 +387,7 @@
     function getCoupon() {
       const randomCoupon = coupons[Math.floor(Math.random() * coupons.length)];
       const couponBox = document.getElementById('coupon-box');
-      
+
       document.getElementById('coupon-title').textContent = randomCoupon.title;
       document.getElementById('coupon-desc').textContent = randomCoupon.desc;
       couponBox.style.display = 'block';
@@ -418,7 +399,6 @@
       });
     }
 
-    /* --- 6. Пасхалка --- */
     let eggClicks = 0;
     function triggerEasterEgg() {
       eggClicks++;
