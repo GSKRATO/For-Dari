@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Для Dari ✨</title>
+  <title>Для Алии ✨</title>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marmelad&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
   <style>
     :root {
       --bg-color: #fcf4f8;
@@ -22,7 +22,6 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
     }
 
     body {
@@ -50,50 +49,6 @@
     @keyframes fadeOut {
       0% { opacity: 1; transform: scale(1) translateY(0); }
       100% { opacity: 0; transform: scale(0.3) translateY(20px); }
-    }
-
-    /* Музыкальный плеер */
-    .music-player {
-      position: fixed;
-      top: 15px;
-      right: 15px;
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      padding: 10px 18px;
-      border-radius: 30px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 100;
-      border: 1px solid #ffffff;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .music-player:hover {
-      transform: scale(1.05);
-    }
-
-    .disc {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(45deg, #ff9a9e, #fecfef);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      animation: spin 3s linear infinite;
-      animation-play-state: paused;
-    }
-
-    .disc.playing {
-      animation-play-state: running;
-    }
-
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
     }
 
     /* Шапка сайта */
@@ -257,6 +212,7 @@
     .jar-container {
       margin: 20px 0;
       cursor: pointer;
+      display: inline-block;
     }
 
     .jar-icon {
@@ -310,27 +266,16 @@
 </head>
 <body>
 
-  <!-- Аудио плеер (громкость установлена на тихую ~25%) -->
-  <audio id="bg-music" loop preload="auto">
-    <!-- Подставь сюда прямую ссылку на MP3 файл -->
-    <source src="./music.mp3" type="audio/mpeg" />
-  </audio>
-
-  <div class="music-player" id="music-toggle">
-    <div class="disc" id="disc">🎵</div>
-    <span style="font-size: 0.85rem; font-weight: 600;" id="music-text">Включить музыку</span>
-  </div>
-
   <header>
-    <h1>Для Dari ✨</h1>
+    <h1>Для Алии ✨</h1>
     <p class="subtitle">Уютное местечко, созданное специально для тебя</p>
   </header>
 
   <!-- Переключатель между идеями -->
   <div class="nav-menu">
-    <button class="nav-btn active" onclick="switchTab('tab1', this)">💖 Генератор улыбок</button>
-    <button class="nav-btn" onclick="switchTab('tab2', this)">🌸 Навигатор настроения</button>
-    <button class="nav-btn" onclick="switchTab('tab3', this)">🎟️ Баночка купонов</button>
+    <button type="button" class="nav-btn active" onclick="switchTab('tab1', this)">💖 Генератор улыбок</button>
+    <button type="button" class="nav-btn" onclick="switchTab('tab2', this)">🌸 Навигатор настроения</button>
+    <button type="button" class="nav-btn" onclick="switchTab('tab3', this)">🎟️ Баночка купонов</button>
   </div>
 
   <!-- ИДЕЯ 1: Генератор теплых слов -->
@@ -339,7 +284,7 @@
     <div class="phrase-box" id="phrase-display">
       Нажми на кнопку ниже, чтобы получить порцию тепла!
     </div>
-    <button class="action-btn" onclick="nextPhrase()">Получить лучик тепла ✨</button>
+    <button type="button" class="action-btn" onclick="nextPhrase()">Получить лучик тепла ✨</button>
     <div class="counter" style="margin-top: 15px;">
       Теплых слов открыто: <span id="count">0</span>
     </div>
@@ -347,12 +292,12 @@
 
   <!-- ИДЕЯ 2: Навигатор настроения -->
   <div id="tab2" class="content-card">
-    <h3>Как ты себя сейчас чувствуешь, Dari? 💭</h3>
+    <h3>Как ты себя сейчас чувствуешь, Алия? 💭</h3>
     <div class="mood-grid">
-      <button class="mood-btn" onclick="showMood('bad')">🌧️ Мне плохо</button>
-      <button class="mood-btn" onclick="showMood('bored')">🥱 Мне скучно</button>
-      <button class="mood-btn" onclick="showMood('tired')">🔋 Мало сил</button>
-      <button class="mood-btn" onclick="showMood('good')">✨ Все хорошо!</button>
+      <button type="button" class="mood-btn" onclick="showMood('bad')">🌧️ Мне плохо</button>
+      <button type="button" class="mood-btn" onclick="showMood('bored')">🥱 Мне скучно</button>
+      <button type="button" class="mood-btn" onclick="showMood('tired')">🔋 Мало сил</button>
+      <button type="button" class="mood-btn" onclick="showMood('good')">✨ Все хорошо!</button>
     </div>
     <div class="mood-result" id="mood-result-box"></div>
   </div>
@@ -362,7 +307,7 @@
     <h3>Волшебная баночка купонов 🫙</h3>
     <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Нажми на баночку, чтобы вытащить случайный купон!</p>
     
-    <div class="jar-container" onclick="getCoupon()">
+    <div class="jar-container" onclick="getCoupon()" role="button" tabindex="0" aria-label="Вытащить купон">
       <div class="jar-icon">🫙✨</div>
     </div>
 
@@ -377,12 +322,18 @@
   <div class="easter-egg" onclick="triggerEasterEgg()" title="Секретка!">🐱</div>
 
   <script>
+    function fireConfetti(options) {
+      if (typeof window.confetti === 'function') {
+        window.confetti(options);
+      }
+    }
+
     /* --- 1. Шлейф из звездочек --- */
     document.addEventListener('mousemove', function(e) {
       if (Math.random() < 0.15) {
         const star = document.createElement('div');
         star.className = 'star-sparkle';
-        star.innerHTML = ['✨', '⭐', '🌸', '💫'][Math.floor(Math.random() * 4)];
+        star.textContent = ['✨', '⭐', '🌸', '💫'][Math.floor(Math.random() * 4)];
         star.style.left = e.clientX + 'px';
         star.style.top = e.clientY + 'px';
         document.body.appendChild(star);
@@ -390,33 +341,92 @@
       }
     });
 
-    /* --- 2. Музыкальный плеер --- */
-    const audio = document.getElementById('bg-music');
-    const musicToggle = document.getElementById('music-toggle');
-    const disc = document.getElementById('disc');
-    const musicText = document.getElementById('music-text');
-    let isPlaying = false;
-
-    // Громкость поставлена на слабую/тихую (~25%)
-    audio.volume = 0.25;
-
-    musicToggle.addEventListener('click', () => {
-      if (!isPlaying) {
-        audio.play().then(() => {
-          isPlaying = true;
-          disc.classList.add('playing');
-          musicText.innerText = 'Включено ♪';
-        }).catch(() => {
-          alert("Кликни ещё раз, чтобы включить музыку!");
-        });
-      } else {
-        audio.pause();
-        isPlaying = false;
-        disc.classList.remove('playing');
-        musicText.innerText = 'Включить музыку';
-      }
-    });
-
-    /* --- 3. Переключение вкладок --- */
+    /* --- 2. Переключение вкладок --- */
     function switchTab(tabId, btn) {
-      document.querySelectorAll('.content-
+      document.querySelectorAll('.content-card').forEach(card => card.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    /* --- 3. Идея 1: Генератор фраз --- */
+    const phrases = [
+      "Алия, ты удивительный и очень светлый человек! ✨",
+      "Знаешь, мне с тобой невероятно комфортно и легко 🌸",
+      "Твоя улыбка делает любой день теплее!",
+      "Спасибо тебе за то, какая ты есть 💖",
+      "Никогда не забывай, насколько ты особенная!",
+      "Просто напоминаю: ты справляешься со всем намного лучше, чем думаешь 🌟",
+      "С тобой даже простое молчание становится уютным."
+    ];
+    let count = 0;
+
+    function nextPhrase() {
+      const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+      document.getElementById('phrase-display').textContent = randomPhrase;
+      count++;
+      document.getElementById('count').textContent = count;
+
+      fireConfetti({
+        particleCount: 25,
+        spread: 50,
+        origin: { y: 0.7 },
+        colors: ['#ffb7c5', '#e2c0ff', '#ffd4b8']
+      });
+    }
+
+    /* --- 4. Идея 2: Навигатор настроения --- */
+    function showMood(type) {
+      const box = document.getElementById('mood-result-box');
+      box.style.display = 'block';
+
+      if (type === 'bad') {
+        box.innerHTML = "Если тебе плохо, просто <b>звони мне</b>! Я всегда рядом, выслушаю и поддержу. Ты не одна 💌";
+      } else if (type === 'bored') {
+        box.innerHTML = "Скучаешь? <b>Звони мне срочно!</b> Придумаем что-нибудь интересное или просто поговорим обо всем на свете 📱✨";
+      } else if (type === 'tired') {
+        box.innerHTML = "Завари себе вкусный теплый чай, отложи все дела и дай себе отдохнуть. Ты отлично поработала, наберись сил! 🍵🧸";
+      } else if (type === 'good') {
+        box.innerHTML = "Ура! Пусть этот день принесет еще больше классных моментов! Сохрани это прекрасное ощущение ✨☀️";
+      }
+
+      fireConfetti({ particleCount: 15, spread: 40, origin: { y: 0.8 } });
+    }
+
+    /* --- 5. Идея 3: Купоны --- */
+    const coupons = [
+      { title: "🍦 Купон на мороженое", desc: "Действителен в реальной жизни! Выберем твоё самое любимое." },
+      { title: "🫂 Купон на обнимашки", desc: "Бесконечные и самые теплые обнимашки в любой момент." },
+      { title: "🍕 Купон на любимую вкусняшку", desc: "Обменивается на любую вкусность по твоему желанию!" },
+      { title: "☕ Купон на теплый напиток", desc: "Какао, кофе или вкусный чай — на твой выбор." }
+    ];
+
+    function getCoupon() {
+      const randomCoupon = coupons[Math.floor(Math.random() * coupons.length)];
+      const couponBox = document.getElementById('coupon-box');
+      
+      document.getElementById('coupon-title').textContent = randomCoupon.title;
+      document.getElementById('coupon-desc').textContent = randomCoupon.desc;
+      couponBox.style.display = 'block';
+
+      fireConfetti({
+        particleCount: 40,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    /* --- 6. Пасхалка --- */
+    let eggClicks = 0;
+    function triggerEasterEgg() {
+      eggClicks++;
+      if (eggClicks === 3) {
+        alert("🐱 Ты нашла секретку! Знай, что кто-то очень ценит тебя и всегда рад твоей улыбке!");
+        eggClicks = 0;
+      }
+    }
+  </script>
+</body>
+</html>
